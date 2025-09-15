@@ -7,6 +7,7 @@
 #include <sstream>
 #include <winsock2.h>
 #include <ws2tcpip.h>
+#include <conio.h> // For getch()
 
 // Function to split file into chunks
 std::vector<std::string> split_file(const std::string& filename, size_t chunk_size);
@@ -15,10 +16,15 @@ std::vector<std::string> split_file(const std::string& filename, size_t chunk_si
 std::unordered_map<std::string, int> process_chunk(const std::string& chunk, const std::string& worker_ip, int port);
 
 int main() {
+    int nKeyPress = 0;
+    SetConsoleTitleA("Socket Server Text Provider Application");
+    std::cout << "PRESS ANY KEY TO START PROCESSING: " << std::endl;
+    nKeyPress =  _getch();
+
     std::string filename = "c:\\x\\test1.txt";
     size_t chunk_size = 1024 * 1024; // 1MB per chunk
-    std::vector<std::string> worker_ips = { "127.0.0.1" };
-//    std::vector<std::string> worker_ips = {"192.168.1.2", "192.168.1.3"};
+//    std::vector<std::string> worker_ips = { "127.0.0.1" };
+    std::vector<std::string> worker_ips = {"192.168.50.202", "192.168.50.51"};
     int port = 9000;
 
     auto chunks = split_file(filename, chunk_size);
@@ -28,7 +34,11 @@ int main() {
     // Distribute chunks to workers though threads
     // set up a thread for each chunk   
     for (size_t i = 0; i < chunks.size(); ++i) {
+        if (i <= 1 ) {
         std::cout << "Connecting to worker at IP: " << worker_ips[i % worker_ips.size()] << std::endl;
+        std::cout << "Press ANY Key to Continue.." << std::endl;
+        nKeyPress= _getch();
+        }
         threads.emplace_back([&, i] {
             results[i] = process_chunk(chunks[i], worker_ips[i % worker_ips.size()], port);
         });

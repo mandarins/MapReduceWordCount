@@ -20,3 +20,4 @@ socket_t accept_connection(socket_t server_socket);
 std::string receive_chunk(socket_t client_socket);
 void send_result(socket_t client_socket, const std::unordered_map<std::string, int>& word_count);
 std::unordered_map<std::string, int> count_words(const std::string& text);
+std::string getLocalIPAddress();
