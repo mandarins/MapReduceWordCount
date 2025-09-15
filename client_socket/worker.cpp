@@ -13,6 +13,10 @@ int main() {
 
     while (true) {
         socket_t client_socket = accept_connection(server_socket);
+        if (client_socket != INVALID_SOCKET) {
+            std::cout << "Accepted connection from coordinator." << std::endl;
+        }
+        // Start a new thread to handle the client
         std::thread(handle_client, client_socket).detach();
     }
     return 0;
