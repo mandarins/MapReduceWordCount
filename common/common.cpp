@@ -69,7 +69,7 @@ std::string receive_chunk(socket_t client_socket) {
     return buffer;
 }
 
-// MAP Words coming from chunks
+// Sending result pairs :  Words and Counts
 void send_result(socket_t client_socket, const std::unordered_map<std::string, int>& word_count) {
     std::ostringstream oss;
     // put each word into a map
@@ -81,7 +81,7 @@ void send_result(socket_t client_socket, const std::unordered_map<std::string, i
 }
 
 
-// REDUCE Function for counting words in map
+// MAP Reduce Function for counting words in map
 std::unordered_map<std::string, int> count_words(const std::string& text) {
     std::unordered_map<std::string, int> counts;
     // Split text into words and count them using istringstream::iss 

@@ -23,8 +23,8 @@ int main() {
 
     std::string filename = "c:\\x\\test1.txt";
     size_t chunk_size = 1024 * 1024; // 1MB per chunk
-//    std::vector<std::string> worker_ips = { "127.0.0.1" };
-    std::vector<std::string> worker_ips = {"192.168.50.202", "192.168.50.51"};
+    //std::vector<std::string> worker_ips = { "192.168.50.178" };
+    std::vector<std::string> worker_ips = {"192.168.50.202", "192.168.50.51", "192.168.50.178"};
     int port = 9000;
 
     auto chunks = split_file(filename, chunk_size);
@@ -34,7 +34,7 @@ int main() {
     // Distribute chunks to workers though threads
     // set up a thread for each chunk   
     for (size_t i = 0; i < chunks.size(); ++i) {
-        if (i <= 1 ) {
+        if (i <= 2 ) {
         std::cout << "Connecting to worker at IP: " << worker_ips[i % worker_ips.size()] << std::endl;
         std::cout << "Press ANY Key to Continue.." << std::endl;
         nKeyPress= _getch();
